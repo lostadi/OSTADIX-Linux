@@ -1,0 +1,66 @@
+# OSTADIX Linux
+
+**Lee Ostadi** · Universal release · 18 December 2026
+
+[Download the complete ISO (5.34 GB)](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-universal-20261216.iso) · [SHA-256](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-universal-20261216.iso.sha256) · [Boot guide](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-20261218.html) · [GitHub release](https://github.com/lostadi/OSTADIX-Linux/releases/tag/2026.12.18)
+
+One optical image boots an x86-64 GNOME desktop or a network installer for five other architectures. Use compatible firmware for your board. The build date in the filename is 16 December. The publication date is 18 December.
+
+| Target | Start here |
+| --- | --- |
+| amd64 | On a 64-bit Intel or AMD PC, choose the first entry for GNOME or select **Start installer**. |
+| i386 | Use a 32-bit i686 processor with PAE and BIOS boot. |
+| arm64 | Use an AArch64 board with compatible UEFI. |
+| armhf | Use ARMv7 hard float with 32-bit UEFI. |
+| riscv64 | Use an RV64 platform with OpenSBI and UEFI. |
+| ppc64el | Use compatible little-endian POWER hardware and pSeries firmware. Big-endian Power Macs cannot boot this image. |
+
+Back up the target disk before installing. Network installs need a reachable package mirror. USB boot depends on the board and its bootloader. The ISO can be attached as an optical disc to a virtual machine.
+
+## Verify the download
+
+The ISO is **5,336,662,016 bytes**. Save its SHA-256 file in the same folder and run `sha256sum -c OSTADIX-Linux-universal-20261216.iso.sha256` on Linux. On macOS use `shasum -a 256 -c OSTADIX-Linux-universal-20261216.iso.sha256`. Check for `OK` before booting.
+
+```text
+373ba69245bf7308b1379be1c7be5c23edc9c9990f5c9cb0ac1b84e7f007234b
+```
+
+## Reassemble the GitHub download
+
+If you downloaded the complete ISO from leeostadi.com, skip this step. For the GitHub release, save all three numbered parts, `SHA256SUMS.parts` and the ISO checksum in an empty directory. Keep the original filenames and allow about 11 GB for the parts and the assembled ISO.
+
+On Linux, run the following commands from that directory. On macOS replace `sha256sum` with `shasum -a 256` in both checks.
+
+```sh
+sha256sum -c SHA256SUMS.parts &&
+cat OSTADIX-Linux-universal-20261216.iso.part01 OSTADIX-Linux-universal-20261216.iso.part02 OSTADIX-Linux-universal-20261216.iso.part03 > OSTADIX-Linux-universal-20261216.iso &&
+sha256sum -c OSTADIX-Linux-universal-20261216.iso.sha256
+```
+
+On Windows, run these commands in Command Prompt and compare the final digest with the one above.
+
+```bat
+copy /b OSTADIX-Linux-universal-20261216.iso.part01+OSTADIX-Linux-universal-20261216.iso.part02+OSTADIX-Linux-universal-20261216.iso.part03 OSTADIX-Linux-universal-20261216.iso
+certutil -hashfile OSTADIX-Linux-universal-20261216.iso SHA256
+```
+
+## What runs on your machine
+
+Firmware loads a bootstrap kernel. Early userspace compiles a small Linux object for that architecture before starting the desktop or installer. After installation the native builder can compile the full kernel and matching headers. Review the packages before installing them. The existing kernel stays available.
+
+The builder sizes CPU and NUMA masks from the highest possible IDs, including offline capacity. It checks the resolved kernel configuration and keeps multiple mask words where the topology requires them. A one-word mask says how much storage it uses. The compiler can still emit a runtime search.
+
+```sh
+omerge machine
+omerge binaries hello
+omerge source hello
+ostadix-kernel plan
+```
+
+Omerge looks for source recipes in APT, Nixpkgs and Portage where available. Explicit source mode reports a failed build. Normal installs can use a matching binary package. The desktop also includes `caffeinate`, `pbcopy`, `pbpaste` and `open`.
+
+## Source and tests
+
+Use the [release source kit](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-20261216-source.tar) for the ISO build scripts, source packages, pinned input descriptions and artwork. The kit's README explains which base images and toolchains to obtain separately. The [portable native tools](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-20261218-native.tar.gz) include the kernel builder and Omerge. Both archives are also attached to the release. GitHub's automatic repository archives contain the release documentation. Upstream packages keep their licenses and copyright notices.
+
+This ISO reached userspace in AMD64 and RISC-V 64 UEFI guests. Native package tests covered CPU hotplug on both, including a separate 65-CPU AMD64 test. Configuration and compiled-object checks covered all six targets. Physical boot, Secure Boot and performance on a specific machine remain unverified.
