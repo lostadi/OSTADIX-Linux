@@ -17,9 +17,17 @@ One optical image boots an x86-64 GNOME desktop or a network installer for five 
 
 Back up the target disk before installing. Network installs need a reachable package mirror. USB boot depends on the board and its bootloader. The ISO can be attached as an optical disc to a virtual machine.
 
+## Ventoy USB
+
+On a 64-bit AMD or Intel PC, start the USB in **UEFI mode**. Select the ISO, choose **Boot in grub2 mode**, then choose GNOME or **Start installer**. In QEMU, Ventoy 1.1.17 normal mode failed to mount the root filesystem. GRUB2 mode started the AMD64 live system and the graphical installer.
+
+You can keep the original filename and select GRUB2 manually. To select it automatically, rename the ISO to `OSTADIX-Linux-universal-20261216_VTGRUB2.iso` or use the [Ventoy download](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-universal-20261216_VTGRUB2.iso) and [matching checksum](https://leeostadi.com/downloads/ostadix-iso/OSTADIX-Linux-universal-20261216_VTGRUB2.iso.sha256). This follows [Ventoy’s filename rule](https://www.ventoy.net/en/doc_name_identifier.html). The bytes and SHA-256 are identical. Run the verification command with the matching checksum filename.
+
+In legacy BIOS mode, Ventoy GRUB2 defaults to the i386 installer. On a 64-bit PC with legacy BIOS, press `c` at the OSTADIX menu, type `configfile /ports/amd64/grub.cfg` and press Enter for the AMD64 boot menu. Keep the default i386 choice for a 32-bit i686 system.
+
 ## Verify the download
 
-The ISO is **5,336,662,016 bytes**. Save its SHA-256 file in the same folder and run `sha256sum -c OSTADIX-Linux-universal-20261216.iso.sha256` on Linux. On macOS use `shasum -a 256 -c OSTADIX-Linux-universal-20261216.iso.sha256`. Check for `OK` before booting.
+The ISO is **5,336,662,016 bytes**. The following examples use the standard filename. Save its SHA-256 file in the same folder and run `sha256sum -c OSTADIX-Linux-universal-20261216.iso.sha256` on Linux. On macOS use `shasum -a 256 -c OSTADIX-Linux-universal-20261216.iso.sha256`. Check for `OK` before booting.
 
 ```text
 373ba69245bf7308b1379be1c7be5c23edc9c9990f5c9cb0ac1b84e7f007234b
