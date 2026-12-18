@@ -35,20 +35,26 @@ The ISO is **5,336,662,016 bytes**. The following examples use the standard file
 
 ## Reassemble the GitHub download
 
-If you downloaded the complete ISO from leeostadi.com, skip this step. For the GitHub release, save all three numbered parts, `SHA256SUMS.parts` and the ISO checksum in an empty directory. Keep the original filenames and allow about 11 GB for the parts and the assembled ISO.
+If you downloaded a complete ISO from leeostadi.com, you can skip this step.
 
-On Linux, run the following commands from that directory. On macOS replace `sha256sum` with `shasum -a 256` in both checks.
+From the [GitHub release](https://github.com/lostadi/OSTADIX-Linux/releases/tag/2026.12.18), save **all 12 files** ending in `.iso.001` through `.iso.012` and `join_github_iso.py` into one empty folder. Allow 11 GB on a filesystem that supports files over 4 GB. Keep the numbered filenames unchanged.
+
+In that folder, run `python3 join_github_iso.py` on Linux or macOS, or `py -3 join_github_iso.py` on Windows with Python installed. The helper checks each file, joins them in order and reads back the finished ISO. It runs offline. Use the image only after final verification.
+
+### Without Python
+
+On Linux, save `SHA256SUMS.parts` and `OSTADIX-Linux-universal-20261216.iso.sha256` in the same folder and run the following commands. On macOS replace both uses of `sha256sum` with `shasum -a 256`.
 
 ```sh
 sha256sum -c SHA256SUMS.parts &&
-cat OSTADIX-Linux-universal-20261216.iso.part01 OSTADIX-Linux-universal-20261216.iso.part02 OSTADIX-Linux-universal-20261216.iso.part03 > OSTADIX-Linux-universal-20261216.iso &&
+cat OSTADIX-Linux-universal-20261216.iso.00[1-9] OSTADIX-Linux-universal-20261216.iso.01[0-2] > OSTADIX-Linux-universal-20261216.iso &&
 sha256sum -c OSTADIX-Linux-universal-20261216.iso.sha256
 ```
 
-On Windows, run these commands in Command Prompt and compare the final digest with the one above.
+In Windows Command Prompt, use these commands and compare the result with the ISO checksum above.
 
 ```bat
-copy /b OSTADIX-Linux-universal-20261216.iso.part01+OSTADIX-Linux-universal-20261216.iso.part02+OSTADIX-Linux-universal-20261216.iso.part03 OSTADIX-Linux-universal-20261216.iso
+copy /b OSTADIX-Linux-universal-20261216.iso.001+OSTADIX-Linux-universal-20261216.iso.002+OSTADIX-Linux-universal-20261216.iso.003+OSTADIX-Linux-universal-20261216.iso.004+OSTADIX-Linux-universal-20261216.iso.005+OSTADIX-Linux-universal-20261216.iso.006+OSTADIX-Linux-universal-20261216.iso.007+OSTADIX-Linux-universal-20261216.iso.008+OSTADIX-Linux-universal-20261216.iso.009+OSTADIX-Linux-universal-20261216.iso.010+OSTADIX-Linux-universal-20261216.iso.011+OSTADIX-Linux-universal-20261216.iso.012 OSTADIX-Linux-universal-20261216.iso
 certutil -hashfile OSTADIX-Linux-universal-20261216.iso SHA256
 ```
 
